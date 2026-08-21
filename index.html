@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Half Plan">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14264A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>1:40 Half Marathon Plan</title>
+<style>
+  :root {
+    --navy: #14264A; --navy2: #1F3864; --blue-accent: #5B84C4;
+    --bg: #F5F6F8; --card-bg: #FFFFFF; --text: #1C2430; --text-dim: #6B7480;
+    --cutback: #F5A623; --cutback-bg: #FFF6E5;
+    --taper: #5B84C4; --taper-bg: #EAF0FA;
+    --race: #2E9E6D; --race-bg: #E8F7EF;
+    --border: #E4E7EC;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    overscroll-behavior-y: none; }
+  #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: 14px;
+    padding-left: 20px; padding-right: 20px; flex-shrink: 0; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+  header .sub { margin-top: 2px; font-size: 12.5px; color: #AFC2E3; font-weight: 500; }
+  main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 14px 14px calc(env(safe-area-inset-bottom, 0px) + 90px) 14px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .tip { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; font-size: 12.5px; color: var(--text-dim); margin-bottom: 12px; line-height: 1.4; }
+  .week-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--navy2);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .week-card.cutback-card { border-left-color: var(--cutback); }
+  .week-card.taper-card { border-left-color: var(--taper); }
+  .week-card.race-card { border-left-color: var(--race); background: var(--race-bg); }
+  .week-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .week-num { font-weight: 700; font-size: 15px; }
+  .week-dates { font-size: 12.5px; color: var(--text-dim); }
+  .chevron { margin-left: auto; color: var(--text-dim); font-size: 13px; transition: transform 0.2s ease; }
+  .daily-card.open .chevron { transform: rotate(180deg); }
+  .tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    padding: 2px 7px; border-radius: 20px; }
+  .tag-cutback { background: var(--cutback-bg); color: #A6690C; }
+  .tag-taper { background: var(--taper-bg); color: #2E4E85; }
+  .tag-race { background: var(--race-bg); color: #1E7A4E; }
+  .week-mi { font-size: 22px; font-weight: 800; color: var(--navy2); margin: 6px 0 8px 0; }
+  .week-row { display: flex; gap: 10px; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--border); }
+  .row-label { flex: 0 0 84px; color: var(--text-dim); font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.3px; padding-top: 1px; }
+  .daily-card { cursor: pointer; }
+  .daily-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+  .daily-card.open .daily-body { max-height: 400px; margin-top: 8px; }
+  .day-row { display: flex; gap: 10px; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--border); }
+  .day-label { flex: 0 0 42px; color: #fff; background: var(--navy2); font-weight: 700; font-size: 11px;
+    text-align: center; border-radius: 6px; padding: 2px 0; height: 18px; }
+  .pace-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 10px; }
+  .pace-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .pace-type { font-weight: 700; font-size: 14px; }
+  .pace-val { font-weight: 700; font-size: 13.5px; color: var(--navy2); text-align: right; }
+  .pace-purpose { font-size: 12.5px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
+  .section-heading { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    color: var(--text-dim); margin: 20px 0 8px 2px; }
+  .info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; }
+  .info-card ul { margin: 0; padding-left: 18px; }
+  .info-card li { font-size: 13px; padding: 7px 0; border-top: 1px solid var(--border); line-height: 1.4; }
+  .info-card li:first-child { border-top: none; }
+  nav#tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  nav#tabbar button { flex: 1; background: none; border: none; padding: 8px 0 6px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-dim); font-family: inherit; }
+  nav#tabbar button .icon { font-size: 21px; line-height: 1; }
+  nav#tabbar button .label { font-size: 10.5px; font-weight: 600; }
+  nav#tabbar button.active { color: var(--navy2); }
+  #offlineBadge { position: fixed; top: calc(env(safe-area-inset-top,0px) + 6px); right: 10px;
+    background: #B3441E; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
+    display: none; z-index: 50; }
+  #offlineBadge.show { display: block; }
+</style>
+</head>
+<body>
+<div id="offlineBadge">OFFLINE</div>
+<div id="app">
+  <header>
+    <h1 id="pageTitle">16-Week Plan</h1>
+    <div class="sub">Goal: 1:40:00 half marathon · 7:38/mi</div>
+  </header>
+  <main>
+    <section class="panel active" id="panel-plan">
+      <div class="tip">Starting week of Aug 24, 2026. No fixed race date yet — shift all dates once you register, keeping the final 2 weeks as taper.</div>
+      
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 1</span>
+          <span class="week-dates">Aug 24</span>
+          
+        </div>
+        <div class="week-mi">16 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4×3min @ tempo effort</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>6 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 2</span>
+          <span class="week-dates">Aug 31</span>
+          
+        </div>
+        <div class="week-mi">18 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>5×400m @ interval pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>7 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 3</span>
+          <span class="week-dates">Sep 7</span>
+          
+        </div>
+        <div class="week-mi">20 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ tempo pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>8 mi easy</span></div>
+      </div>
+
+      <div class="week-card cutback-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 4</span>
+          <span class="week-dates">Sep 14</span>
+          <span class="tag tag-cutback">Cutback</span>
+        </div>
+        <div class="week-mi">15 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4×400m easy strides</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>6 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 5</span>
+          <span class="week-dates">Sep 21</span>
+          
+        </div>
+        <div class="week-mi">22 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>6×400m @ interval pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>9 mi (last mi @ steady)</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 6</span>
+          <span class="week-dates">Sep 28</span>
+          
+        </div>
+        <div class="week-mi">24 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4×1mi @ tempo pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>10 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 7</span>
+          <span class="week-dates">Oct 5</span>
+          
+        </div>
+        <div class="week-mi">26 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>8×400m @ interval pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>10 mi (last 2 @ steady)</span></div>
+      </div>
+
+      <div class="week-card cutback-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 8</span>
+          <span class="week-dates">Oct 12</span>
+          <span class="tag tag-cutback">Cutback</span>
+        </div>
+        <div class="week-mi">18 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ tempo pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>8 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 9</span>
+          <span class="week-dates">Oct 19</span>
+          
+        </div>
+        <div class="week-mi">27 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>5×1000m @ interval pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>11 mi (last 3 @ goal race pace)</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 10</span>
+          <span class="week-dates">Oct 26</span>
+          
+        </div>
+        <div class="week-mi">29 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>20 min continuous tempo</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>12 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 11</span>
+          <span class="week-dates">Nov 2</span>
+          
+        </div>
+        <div class="week-mi">30 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>6×800m @ interval pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>11 mi (last 4 @ goal race pace)</span></div>
+      </div>
+
+      <div class="week-card cutback-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 12</span>
+          <span class="week-dates">Nov 9</span>
+          <span class="tag tag-cutback">Cutback</span>
+        </div>
+        <div class="week-mi">20 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ tempo pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>9 mi easy</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 13</span>
+          <span class="week-dates">Nov 16</span>
+          
+        </div>
+        <div class="week-mi">28 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4 mi @ goal race pace (continuous)</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>13 mi easy (longest)</span></div>
+      </div>
+
+      <div class="week-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 14</span>
+          <span class="week-dates">Nov 23</span>
+          
+        </div>
+        <div class="week-mi">24 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ race pace</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>10 mi (last 4 @ race pace)</span></div>
+      </div>
+
+      <div class="week-card taper-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 15</span>
+          <span class="week-dates">Nov 30</span>
+          <span class="tag tag-taper">Taper</span>
+        </div>
+        <div class="week-mi">16 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>20 min @ tempo</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>8 mi easy</span></div>
+      </div>
+
+      <div class="week-card race-card">
+        <div class="week-card-top">
+          <span class="week-num">Week 16</span>
+          <span class="week-dates">Dec 7</span>
+          <span class="tag tag-race">Race week</span>
+        </div>
+        <div class="week-mi">10 mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3×400m strides, easy shakeouts</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>RACE DAY: 13.1 mi @ 7:38/mi</span></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-daily">
+      <div class="tip">Tap a week to expand. Easy runs: 9:00–9:30/mi, conversational effort, HR 150–165.</div>
+      
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 1</span>
+          <span class="week-dates">Aug 24</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">16 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 4x3min @ tempo effort (7:55-8:10/mi), 2min jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>6 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 2</span>
+          <span class="week-dates">Aug 31</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">18 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 5x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>7 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 3</span>
+          <span class="week-dates">Sep 7</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">20 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 3x1mi @ tempo pace (7:55-8:10/mi), 3min jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>8 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card cutback-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 4</span>
+          <span class="week-dates">Sep 14</span>
+          <span class="tag tag-cutback">Cutback</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">15 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 4x400m easy strides @ interval effort, full recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 1.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>6 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 5</span>
+          <span class="week-dates">Sep 21</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">22 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 6x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>9 mi (last mi @ steady 8:15-8:30)</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 6</span>
+          <span class="week-dates">Sep 28</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">24 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 4x1mi @ tempo pace (7:50-8:05/mi), 2min jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>10 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 7</span>
+          <span class="week-dates">Oct 5</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">26 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 8x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 2.5 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>10 mi (last 2 @ steady 8:15-8:30)</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card cutback-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 8</span>
+          <span class="week-dates">Oct 12</span>
+          <span class="tag tag-cutback">Cutback</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">18 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 3x1mi @ tempo pace (7:50-8:05/mi), 2min jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>8 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 9</span>
+          <span class="week-dates">Oct 19</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">27 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 5x1000m @ interval pace (6:55-7:10/mi), 400m jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 2.5 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>11 mi (last 3 @ goal race pace 7:38)</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 10</span>
+          <span class="week-dates">Oct 26</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">29 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 3.0 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 20 min continuous tempo (7:45-8:00/mi)</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>12 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 11</span>
+          <span class="week-dates">Nov 2</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">30 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 5.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 6x800m @ interval pace (6:55-7:10/mi), 400m jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 4.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 3.0 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>11 mi (last 4 @ goal race pace 7:38)</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card cutback-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 12</span>
+          <span class="week-dates">Nov 9</span>
+          <span class="tag tag-cutback">Cutback</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">20 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 3x1mi @ tempo pace (7:45-8:00/mi), 2min jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>9 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 13</span>
+          <span class="week-dates">Nov 16</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">28 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 4 mi continuous @ goal race pace (7:38/mi)</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>13 mi easy (longest run)</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 14</span>
+          <span class="week-dates">Nov 23</span>
+          
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">24 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 3x1mi @ goal race pace (7:38/mi), 2min jog recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>10 mi (last 4 @ race pace 7:38)</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card cutback-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 15</span>
+          <span class="week-dates">Nov 30</span>
+          <span class="tag tag-cutback">Cutback</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">16 mi</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 1.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 1.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 20 min @ tempo (7:45-8:00/mi)</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>8 mi easy</span></div>
+        </div>
+      </div>
+
+      <div class="week-card daily-card race-card" onclick="this.classList.toggle('open')">
+        <div class="week-card-top">
+          <span class="week-num">Week 16</span>
+          <span class="week-dates">Dec 7</span>
+          <span class="tag tag-race">Race week</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="week-mi">10 mi + race 13.1</div>
+        <div class="daily-body">
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Tue</span><span>Speed — 3x400m strides @ interval effort, full recovery</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Thu</span><span>Easy shakeout 1.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wknd</span><span>RACE DAY: 13.1 mi @ 7:38/mi</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="panel-paces">
+      
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Easy</span><span class="pace-val">9:00–9:30/mi</span></div>
+        <div class="pace-purpose">Recovery, aerobic base — most of your miles live here</div>
+      </div>
+
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Long run</span><span class="pace-val">8:45–9:15/mi</span></div>
+        <div class="pace-purpose">Endurance; last 1–2 mi of some long runs at marathon-effort</div>
+      </div>
+
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Steady / Marathon-effort</span><span class="pace-val">8:15–8:30/mi</span></div>
+        <div class="pace-purpose">Aerobic strength</div>
+      </div>
+
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Tempo / Threshold</span><span class="pace-val">7:55–8:10/mi → 7:40–7:55/mi by wk 12</span></div>
+        <div class="pace-purpose">Raises sustainable race pace</div>
+      </div>
+
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Intervals (400m–1200m)</span><span class="pace-val">7:00–7:15/mi</span></div>
+        <div class="pace-purpose">VO2max, running economy</div>
+      </div>
+
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Goal race pace</span><span class="pace-val">7:38/mi</span></div>
+        <div class="pace-purpose">Practiced directly starting week 9</div>
+      </div>
+      <div class="section-heading">Your baseline (Garmin, Aug 20 2026)</div>
+      <div class="info-card"><ul><li>Recent weekly mileage: 10–22 mi/week (avg ~15) — inconsistency, not low volume, is the main limiter</li>
+<li>Longest run to date: 14 miles (June 7, 2026); 10+ mile runs completed 3 times</li>
+<li>Typical easy pace: 8:45–9:30/mile at HR 150–175</li>
+<li>VO2max: steady at 48–49 for months — plateaued, likely due to lack of dedicated speed work</li>
+<li>Garmin's algorithmic half-marathon prediction: 1:48:08 (up from 2:07:35 in March)</li></ul></div>
+      <div class="section-heading">Ground rules</div>
+      <div class="info-card"><ul><li>If a workout feels much harder than its target pace suggests, back off — HR drift on 'easy' days is a fatigue signal.</li>
+<li>Strength train 2x/week (hips/glutes/core), especially once weekly mileage passes 25.</li>
+<li>Fuel long runs over 90 minutes.</li>
+<li>Recheck Garmin's race predictor every few weeks — target ~1:42–1:44 by week 12 to be on pace.</li></ul></div>
+    </section>
+  </main>
+  <nav id="tabbar">
+    <button class="tab-btn active" data-panel="plan"><span class="icon">📋</span><span class="label">16-Week Plan</span></button>
+    <button class="tab-btn" data-panel="daily"><span class="icon">📅</span><span class="label">Daily Breakdown</span></button>
+    <button class="tab-btn" data-panel="paces"><span class="icon">⏱️</span><span class="label">Paces</span></button>
+  </nav>
+</div>
+<script>
+  const titles = { plan: "16-Week Plan", daily: "Daily Breakdown", paces: "Training Paces" };
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.dataset.panel;
+      document.getElementById("panel-" + key).classList.add("active");
+      document.getElementById("pageTitle").textContent = titles[key];
+      document.querySelector("main").scrollTop = 0;
+    });
+  });
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(err => console.warn("SW failed", err));
+    });
+  }
+  function updateOnlineStatus() {
+    document.getElementById("offlineBadge").classList.toggle("show", !navigator.onLine);
+  }
+  window.addEventListener("online", updateOnlineStatus);
+  window.addEventListener("offline", updateOnlineStatus);
+  updateOnlineStatus();
+</script>
+</body>
+</html>
