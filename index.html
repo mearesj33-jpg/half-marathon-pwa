@@ -28,10 +28,10 @@
   header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff;
     padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: 14px;
     padding-left: 20px; padding-right: 20px; flex-shrink: 0; }
-  header h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
-  header .sub { margin-top: 2px; font-size: 12.5px; color: #AFC2E3; font-weight: 500; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+  header .sub { margin-top: 2px; font-size: 12px; color: #AFC2E3; font-weight: 500; }
   main { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    padding: 14px 14px calc(env(safe-area-inset-bottom, 0px) + 90px) 14px; }
+    padding: 14px 14px calc(env(safe-area-inset-bottom, 0px) + 92px) 14px; }
   .panel { display: none; }
   .panel.active { display: block; }
   .tip { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
@@ -51,13 +51,13 @@
   .tag-cutback { background: var(--cutback-bg); color: #A6690C; }
   .tag-taper { background: var(--taper-bg); color: #2E4E85; }
   .tag-race { background: var(--race-bg); color: #1E7A4E; }
-  .week-mi { font-size: 22px; font-weight: 800; color: var(--navy2); margin: 6px 0 8px 0; }
+  .week-mi { font-size: 20px; font-weight: 800; color: var(--navy2); margin: 6px 0 8px 0; }
   .week-row { display: flex; gap: 10px; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--border); }
   .row-label { flex: 0 0 84px; color: var(--text-dim); font-weight: 600; font-size: 11.5px;
     text-transform: uppercase; letter-spacing: 0.3px; padding-top: 1px; }
   .daily-card { cursor: pointer; }
   .daily-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
-  .daily-card.open .daily-body { max-height: 400px; margin-top: 8px; }
+  .daily-card.open .daily-body { max-height: 500px; margin-top: 8px; }
   .day-row { display: flex; gap: 10px; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--border); }
   .day-label { flex: 0 0 42px; color: #fff; background: var(--navy2); font-weight: 700; font-size: 11px;
     text-align: center; border-radius: 6px; padding: 2px 0; height: 18px; }
@@ -65,7 +65,7 @@
     padding: 12px 14px; margin-bottom: 10px; }
   .pace-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .pace-type { font-weight: 700; font-size: 14px; }
-  .pace-val { font-weight: 700; font-size: 13.5px; color: var(--navy2); text-align: right; }
+  .pace-val { font-weight: 700; font-size: 13px; color: var(--navy2); text-align: right; }
   .pace-purpose { font-size: 12.5px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
   .section-heading { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
     color: var(--text-dim); margin: 20px 0 8px 2px; }
@@ -73,13 +73,19 @@
   .info-card ul { margin: 0; padding-left: 18px; }
   .info-card li { font-size: 13px; padding: 7px 0; border-top: 1px solid var(--border); line-height: 1.4; }
   .info-card li:first-child { border-top: none; }
+  .strength-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--navy2);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  .strength-title { font-weight: 800; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 8px; }
+  .ex-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--border); }
+  .ex-row:first-child { border-top: none; }
+  .ex-sets { font-weight: 700; color: var(--navy2); flex-shrink: 0; }
   nav#tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex;
     background: rgba(255,255,255,0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px); }
   nav#tabbar button { flex: 1; background: none; border: none; padding: 8px 0 6px 0;
     display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-dim); font-family: inherit; }
-  nav#tabbar button .icon { font-size: 21px; line-height: 1; }
-  nav#tabbar button .label { font-size: 10.5px; font-weight: 600; }
+  nav#tabbar button .icon { font-size: 19px; line-height: 1; }
+  nav#tabbar button .label { font-size: 9.5px; font-weight: 600; }
   nav#tabbar button.active { color: var(--navy2); }
   #offlineBadge { position: fixed; top: calc(env(safe-area-inset-top,0px) + 6px); right: 10px;
     background: #B3441E; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
@@ -104,9 +110,10 @@
           <span class="week-dates">Aug 24</span>
           
         </div>
-        <div class="week-mi">16 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>4×3min @ tempo effort</span></div>
+        <div class="week-mi">14.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4x3min @ tempo effort (7:55-8:10/mi), 2min jog recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>6 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 30 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -115,9 +122,10 @@
           <span class="week-dates">Aug 31</span>
           
         </div>
-        <div class="week-mi">18 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>5×400m @ interval pace</span></div>
+        <div class="week-mi">16.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>5x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>7 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 30 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -126,9 +134,10 @@
           <span class="week-dates">Sep 7</span>
           
         </div>
-        <div class="week-mi">20 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ tempo pace</span></div>
+        <div class="week-mi">17.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3x1mi @ tempo pace (7:55-8:10/mi), 3min jog recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>8 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 30 min Zone 2</span></div>
       </div>
 
       <div class="week-card cutback-card">
@@ -137,9 +146,10 @@
           <span class="week-dates">Sep 14</span>
           <span class="tag tag-cutback">Cutback</span>
         </div>
-        <div class="week-mi">15 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>4×400m easy strides</span></div>
+        <div class="week-mi">13.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4x400m easy strides @ interval effort, full recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>6 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 30 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -148,9 +158,10 @@
           <span class="week-dates">Sep 21</span>
           
         </div>
-        <div class="week-mi">22 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>6×400m @ interval pace</span></div>
-        <div class="week-row"><span class="row-label">Long run</span><span>9 mi (last mi @ steady)</span></div>
+        <div class="week-mi">19.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>6x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>9 mi (last mi @ steady 8:15-8:30)</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 35 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -159,9 +170,10 @@
           <span class="week-dates">Sep 28</span>
           
         </div>
-        <div class="week-mi">24 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>4×1mi @ tempo pace</span></div>
+        <div class="week-mi">21.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4x1mi @ tempo pace (7:50-8:05/mi), 2min jog recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>10 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 35 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -170,9 +182,10 @@
           <span class="week-dates">Oct 5</span>
           
         </div>
-        <div class="week-mi">26 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>8×400m @ interval pace</span></div>
-        <div class="week-row"><span class="row-label">Long run</span><span>10 mi (last 2 @ steady)</span></div>
+        <div class="week-mi">22.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>8x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>10 mi (last 2 @ steady 8:15-8:30)</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 35 min Zone 2</span></div>
       </div>
 
       <div class="week-card cutback-card">
@@ -181,9 +194,10 @@
           <span class="week-dates">Oct 12</span>
           <span class="tag tag-cutback">Cutback</span>
         </div>
-        <div class="week-mi">18 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ tempo pace</span></div>
+        <div class="week-mi">16.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3x1mi @ tempo pace (7:50-8:05/mi), 2min jog recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>8 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 35 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -192,9 +206,10 @@
           <span class="week-dates">Oct 19</span>
           
         </div>
-        <div class="week-mi">27 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>5×1000m @ interval pace</span></div>
-        <div class="week-row"><span class="row-label">Long run</span><span>11 mi (last 3 @ goal race pace)</span></div>
+        <div class="week-mi">23.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>5x1000m @ interval pace (6:55-7:10/mi), 400m jog recovery</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>11 mi (last 3 @ goal race pace 7:38)</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 40 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -203,9 +218,10 @@
           <span class="week-dates">Oct 26</span>
           
         </div>
-        <div class="week-mi">29 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>20 min continuous tempo</span></div>
+        <div class="week-mi">25.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>20 min continuous tempo (7:45-8:00/mi)</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>12 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 40 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -214,9 +230,10 @@
           <span class="week-dates">Nov 2</span>
           
         </div>
-        <div class="week-mi">30 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>6×800m @ interval pace</span></div>
-        <div class="week-row"><span class="row-label">Long run</span><span>11 mi (last 4 @ goal race pace)</span></div>
+        <div class="week-mi">25.5 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>6x800m @ interval pace (6:55-7:10/mi), 400m jog recovery</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>11 mi (last 4 @ goal race pace 7:38)</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 40 min Zone 2</span></div>
       </div>
 
       <div class="week-card cutback-card">
@@ -225,9 +242,10 @@
           <span class="week-dates">Nov 9</span>
           <span class="tag tag-cutback">Cutback</span>
         </div>
-        <div class="week-mi">20 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ tempo pace</span></div>
+        <div class="week-mi">18.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3x1mi @ tempo pace (7:45-8:00/mi), 2min jog recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>9 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 40 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -236,9 +254,10 @@
           <span class="week-dates">Nov 16</span>
           
         </div>
-        <div class="week-mi">28 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>4 mi @ goal race pace (continuous)</span></div>
-        <div class="week-row"><span class="row-label">Long run</span><span>13 mi easy (longest)</span></div>
+        <div class="week-mi">25.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>4 mi continuous @ goal race pace (7:38/mi)</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>13 mi easy (longest run)</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 35 min Zone 2</span></div>
       </div>
 
       <div class="week-card">
@@ -247,20 +266,22 @@
           <span class="week-dates">Nov 23</span>
           
         </div>
-        <div class="week-mi">24 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>3×1mi @ race pace</span></div>
-        <div class="week-row"><span class="row-label">Long run</span><span>10 mi (last 4 @ race pace)</span></div>
+        <div class="week-mi">21.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3x1mi @ goal race pace (7:38/mi), 2min jog recovery</span></div>
+        <div class="week-row"><span class="row-label">Long run</span><span>10 mi (last 4 @ race pace 7:38)</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 35 min Zone 2</span></div>
       </div>
 
-      <div class="week-card taper-card">
+      <div class="week-card cutback-card">
         <div class="week-card-top">
           <span class="week-num">Week 15</span>
           <span class="week-dates">Nov 30</span>
-          <span class="tag tag-taper">Taper</span>
+          <span class="tag tag-cutback">Cutback</span>
         </div>
-        <div class="week-mi">16 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>20 min @ tempo</span></div>
+        <div class="week-mi">15.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>20 min @ tempo (7:45-8:00/mi)</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>8 mi easy</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 25 min Zone 2</span></div>
       </div>
 
       <div class="week-card race-card">
@@ -269,13 +290,14 @@
           <span class="week-dates">Dec 7</span>
           <span class="tag tag-race">Race week</span>
         </div>
-        <div class="week-mi">10 mi</div>
-        <div class="week-row"><span class="row-label">Key workout</span><span>3×400m strides, easy shakeouts</span></div>
+        <div class="week-mi">8.0 run mi</div>
+        <div class="week-row"><span class="row-label">Key workout</span><span>3x400m strides @ interval effort, full recovery</span></div>
         <div class="week-row"><span class="row-label">Long run</span><span>RACE DAY: 13.1 mi @ 7:38/mi</span></div>
+        <div class="week-row"><span class="row-label">Cross-train</span><span>Bike erg/row, 20 min Zone 2</span></div>
       </div>
     </section>
     <section class="panel" id="panel-daily">
-      <div class="tip">Tap a week to expand. Easy runs: 9:00–9:30/mi, conversational effort, HR 150–165.</div>
+      <div class="tip">Tap a week to expand. Full 7-day view — running, cross-training, and lifting together.</div>
       
       <div class="week-card daily-card" onclick="this.classList.toggle('open')">
         <div class="week-card-top">
@@ -284,13 +306,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">16 mi</div>
+        <div class="week-mi">14.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 30 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 4x3min @ tempo effort (7:55-8:10/mi), 2min jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>6 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>6 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -301,13 +325,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">18 mi</div>
+        <div class="week-mi">16.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 5x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 30 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>7 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>7 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -318,13 +344,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">20 mi</div>
+        <div class="week-mi">17.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 30 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 3x1mi @ tempo pace (7:55-8:10/mi), 3min jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>8 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>8 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -335,13 +363,15 @@
           <span class="tag tag-cutback">Cutback</span>
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">15 mi</div>
+        <div class="week-mi">13.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 4x400m easy strides @ interval effort, full recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 1.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 30 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>6 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>6 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -352,13 +382,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">22 mi</div>
+        <div class="week-mi">19.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 6x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 35 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>9 mi (last mi @ steady 8:15-8:30)</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>9 mi (last mi @ steady 8:15-8:30)</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -369,13 +401,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">24 mi</div>
+        <div class="week-mi">21.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 35 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 4x1mi @ tempo pace (7:50-8:05/mi), 2min jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>10 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>10 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -386,13 +420,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">26 mi</div>
+        <div class="week-mi">22.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 8x400m @ interval pace (7:00-7:15/mi), 400m jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 35 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 2.5 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>10 mi (last 2 @ steady 8:15-8:30)</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>10 mi (last 2 @ steady 8:15-8:30)</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -403,13 +439,15 @@
           <span class="tag tag-cutback">Cutback</span>
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">18 mi</div>
+        <div class="week-mi">16.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 35 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 3x1mi @ tempo pace (7:50-8:05/mi), 2min jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>8 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>8 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -420,13 +458,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">27 mi</div>
+        <div class="week-mi">23.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 5x1000m @ interval pace (6:55-7:10/mi), 400m jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 40 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 2.5 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>11 mi (last 3 @ goal race pace 7:38)</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>11 mi (last 3 @ goal race pace 7:38)</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -437,13 +477,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">29 mi</div>
+        <div class="week-mi">25.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 3.0 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 40 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 20 min continuous tempo (7:45-8:00/mi)</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>12 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>12 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -454,13 +496,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">30 mi</div>
+        <div class="week-mi">25.5 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 5.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 5.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 6x800m @ interval pace (6:55-7:10/mi), 400m jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 4.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 40 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 3.0 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>11 mi (last 4 @ goal race pace 7:38)</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>11 mi (last 4 @ goal race pace 7:38)</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -471,13 +515,15 @@
           <span class="tag tag-cutback">Cutback</span>
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">20 mi</div>
+        <div class="week-mi">18.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 2.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 40 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 3x1mi @ tempo pace (7:45-8:00/mi), 2min jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>9 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>9 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -488,13 +534,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">28 mi</div>
+        <div class="week-mi">25.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 4.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 35 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 4 mi continuous @ goal race pace (7:38/mi)</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>13 mi easy (longest run)</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>13 mi easy (longest run)</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -505,13 +553,15 @@
           
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">24 mi</div>
+        <div class="week-mi">21.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 3x1mi @ goal race pace (7:38/mi), 2min jog recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 35 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>10 mi (last 4 @ race pace 7:38)</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>10 mi (last 4 @ race pace 7:38)</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -522,13 +572,15 @@
           <span class="tag tag-cutback">Cutback</span>
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">16 mi</div>
+        <div class="week-mi">15.0 run mi</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 1.5 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 1.5 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Easy 2 mi + strides</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 1.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 25 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Tempo — 20 min @ tempo (7:45-8:00/mi)</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>8 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>8 mi easy</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
 
@@ -539,26 +591,65 @@
           <span class="tag tag-race">Race week</span>
           <span class="chevron">▾</span>
         </div>
-        <div class="week-mi">10 mi + race 13.1</div>
+        <div class="week-mi">8.0 run mi + race 13.1</div>
         <div class="daily-body">
-          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Mon</span><span>Easy 3.0 mi + Lower Body lift</span></div>
           <div class="day-row"><span class="day-label">Tue</span><span>Speed — 3x400m strides @ interval effort, full recovery</span></div>
-          <div class="day-row"><span class="day-label">Wed</span><span>Easy 2.0 mi</span></div>
+          <div class="day-row"><span class="day-label">Wed</span><span>Bike erg/row 20 min (Zone 2) + Upper Body lift</span></div>
           <div class="day-row"><span class="day-label">Thu</span><span>Easy shakeout 1.5 mi</span></div>
-          <div class="day-row"><span class="day-label">Wknd</span><span>RACE DAY: 13.1 mi @ 7:38/mi</span></div>
+          <div class="day-row"><span class="day-label">Fri</span><span>Rest</span></div>
+          <div class="day-row"><span class="day-label">Sat</span><span>RACE DAY: 13.1 mi @ 7:38/mi</span></div>
+          <div class="day-row"><span class="day-label">Sun</span><span>Total Body + Stretching (15-20 min mobility)</span></div>
         </div>
       </div>
+    </section>
+    <section class="panel" id="panel-strength">
+      <div class="tip">Home gym, full equipment. Lower body stays at RPE 7 (Tue is a quality run day) — push upper body and total-body harder.</div>
+      
+      <div class="strength-card" style="border-left-color:#5B84C4">
+        <div class="strength-title" style="color:#5B84C4">LOWER BODY — Monday</div>
+        <div class="ex-row"><span>Trap bar deadlift or back squat</span><span class="ex-sets">3 × 5-6 @ RPE 7</span></div>
+<div class="ex-row"><span>Romanian deadlift or hip thrust</span><span class="ex-sets">3 × 8</span></div>
+<div class="ex-row"><span>Bulgarian split squat</span><span class="ex-sets">3 × 10/leg</span></div>
+<div class="ex-row"><span>Single-leg calf raise</span><span class="ex-sets">3 × 12-15</span></div>
+<div class="ex-row"><span>Weighted plank or hanging leg raise</span><span class="ex-sets">3 ×</span></div>
+      </div>
+
+      <div class="strength-card" style="border-left-color:#2E9E6D">
+        <div class="strength-title" style="color:#2E9E6D">UPPER BODY — Wednesday</div>
+        <div class="ex-row"><span>Bench press</span><span class="ex-sets">4 × 6-8</span></div>
+<div class="ex-row"><span>Weighted pull-up or lat pulldown</span><span class="ex-sets">4 × 8</span></div>
+<div class="ex-row"><span>Overhead press</span><span class="ex-sets">3 × 8</span></div>
+<div class="ex-row"><span>Cable or dumbbell row</span><span class="ex-sets">3 × 10</span></div>
+<div class="ex-row"><span>Biceps/triceps accessory</span><span class="ex-sets">2-3 × 12</span></div>
+<div class="ex-row"><span>Rotational core work</span><span class="ex-sets">2-3 ×</span></div>
+      </div>
+
+      <div class="strength-card" style="border-left-color:#A6690C">
+        <div class="strength-title" style="color:#A6690C">TOTAL BODY + STRETCHING — Sunday</div>
+        <div class="ex-row"><span>Goblet squat or light leg press</span><span class="ex-sets">2 × 12</span></div>
+<div class="ex-row"><span>Push-up or incline dumbbell press</span><span class="ex-sets">2 × 12</span></div>
+<div class="ex-row"><span>Dumbbell row</span><span class="ex-sets">2 × 12</span></div>
+<div class="ex-row"><span>Glute bridge</span><span class="ex-sets">2 × 15</span></div>
+<div class="ex-row"><span>Farmer's carry</span><span class="ex-sets">2 × 40yd</span></div>
+<div class="ex-row"><span>Stretching: hips, hamstrings, calves, glutes, IT band, quads</span><span class="ex-sets">15-20 min</span></div>
+      </div>
+      <div class="section-heading">Loading by training phase</div>
+      <div class="info-card"><ul><li>Weeks 1-4 (base): lift as heavy as you want — running volume is still low</li>
+<li>Weeks 5-11 (build): hold steady, don't chase PRs on lower body</li>
+<li>Weeks 12-14 (peak): drop a set off lower body work; keep upper body normal</li>
+<li>Weeks 15-16 (taper): lower body is maintenance-only — light weight, skip entirely race week</li></ul></div>
     </section>
     <section class="panel" id="panel-paces">
       
       <div class="pace-card">
         <div class="pace-top"><span class="pace-type">Easy</span><span class="pace-val">9:00–9:30/mi</span></div>
-        <div class="pace-purpose">Recovery, aerobic base — most of your miles live here</div>
+        <div class="pace-purpose">Recovery, aerobic base</div>
       </div>
 
       <div class="pace-card">
         <div class="pace-top"><span class="pace-type">Long run</span><span class="pace-val">8:45–9:15/mi</span></div>
-        <div class="pace-purpose">Endurance; last 1–2 mi of some long runs at marathon-effort</div>
+        <div class="pace-purpose">Endurance; last 1–2 mi at marathon-effort</div>
       </div>
 
       <div class="pace-card">
@@ -580,31 +671,39 @@
         <div class="pace-top"><span class="pace-type">Goal race pace</span><span class="pace-val">7:38/mi</span></div>
         <div class="pace-purpose">Practiced directly starting week 9</div>
       </div>
-      <div class="section-heading">Your baseline (Garmin, Aug 20 2026)</div>
-      <div class="info-card"><ul><li>Recent weekly mileage: 10–22 mi/week (avg ~15) — inconsistency, not low volume, is the main limiter</li>
-<li>Longest run to date: 14 miles (June 7, 2026); 10+ mile runs completed 3 times</li>
+
+      <div class="pace-card">
+        <div class="pace-top"><span class="pace-type">Cross-train (bike erg/row, Wed)</span><span class="pace-val">Zone 2 — conversational</span></div>
+        <div class="pace-purpose">Aerobic volume without impact</div>
+      </div>
+      <div class="section-heading">Your profile</div>
+      <div class="info-card"><ul><li>6'2", 225 lbs, former college football player — heavier frame than a typical recreational runner, part of why cross-training and mobility work are built in</li>
+<li>Recent weekly running mileage (pre-cross-train swap): 10–22 mi/week (avg ~15)</li>
+<li>Longest run to date: 14 miles; 10+ mile runs completed 3 times</li>
 <li>Typical easy pace: 8:45–9:30/mile at HR 150–175</li>
-<li>VO2max: steady at 48–49 for months — plateaued, likely due to lack of dedicated speed work</li>
-<li>Garmin's algorithmic half-marathon prediction: 1:48:08 (up from 2:07:35 in March)</li></ul></div>
+<li>VO2max: steady at 48–49 for months</li>
+<li>Garmin's algorithmic half-marathon prediction: 1:48:08 (Aug 20, 2026)</li>
+<li>Experienced lifter, home gym outfitted like a full commercial gym</li></ul></div>
       <div class="section-heading">Ground rules</div>
       <div class="info-card"><ul><li>If a workout feels much harder than its target pace suggests, back off — HR drift on 'easy' days is a fatigue signal.</li>
-<li>Strength train 2x/week (hips/glutes/core), especially once weekly mileage passes 25.</li>
 <li>Fuel long runs over 90 minutes.</li>
-<li>Recheck Garmin's race predictor every few weeks — target ~1:42–1:44 by week 12 to be on pace.</li></ul></div>
+<li>Recheck Garmin's race predictor every few weeks — target ~1:42–1:44 by week 12.</li>
+<li>Lower body lift (Mon) stays at RPE 7, not to failure — it's ~36 hrs before Tuesday's quality run.</li></ul></div>
     </section>
   </main>
   <nav id="tabbar">
-    <button class="tab-btn active" data-panel="plan"><span class="icon">📋</span><span class="label">16-Week Plan</span></button>
-    <button class="tab-btn" data-panel="daily"><span class="icon">📅</span><span class="label">Daily Breakdown</span></button>
+    <button class="tab-btn active" data-panel="plan"><span class="icon">📋</span><span class="label">Plan</span></button>
+    <button class="tab-btn" data-panel="daily"><span class="icon">📅</span><span class="label">Daily</span></button>
+    <button class="tab-btn" data-panel="strength"><span class="icon">🏋️</span><span class="label">Strength</span></button>
     <button class="tab-btn" data-panel="paces"><span class="icon">⏱️</span><span class="label">Paces</span></button>
   </nav>
 </div>
 <script>
-  const titles = { plan: "16-Week Plan", daily: "Daily Breakdown", paces: "Training Paces" };
+  const titles = { plan: "16-Week Plan", daily: "Daily Breakdown", strength: "Strength Plan", paces: "Training Paces" };
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(pnl => pnl.classList.remove("active"));
       btn.classList.add("active");
       const key = btn.dataset.panel;
       document.getElementById("panel-" + key).classList.add("active");
